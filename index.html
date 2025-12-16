@@ -1,0 +1,99 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+     <link rel="stylesheet" href="style.css">
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap" rel="stylesheet">
+</head>
+<body class="bg-maker orbitron-global">
+<!-- <div class="relative flex justify-center">
+      <div class="absolute w-[380px] h-[200px] 
+              bg-cyan-400/40 
+              blur-[120px] 
+              rounded-full">
+  </div>
+      <h1 class="text-5xl text-center text-cyan-300 text-4xl font-bold 
+           
+             mt-[100px]">
+             <span class="
+      drop-shadow-[0_0_10px_rgba(34,211,238,1)]
+      drop-shadow-[0_0_30px_rgba(34,211,238,1)]
+      drop-shadow-[0_0_60px_rgba(34,211,238,1)]
+    ">
+                  Because Forgetting Is Expensive
+
+             </span>
+
+</h1>
+
+</div> -->
+ 
+
+<div class="relative flex justify-center mt-32">
+  
+  <!-- <div class="absolute w-[380px] h-[200px] 
+              bg-cyan-400/40 
+              blur-[120px] 
+              rounded-full">
+  </div> -->
+
+ 
+  <h1 class="relative text-4xl font-bold text-cyan-300 tracking-wide">
+    <span class="
+  drop-shadow-[0_0_8px_rgba(34,211,238,1)]
+  drop-shadow-[0_0_35px_rgba(34,211,238,1)]
+  drop-shadow-[0_0_80px_rgba(34,211,238,1)]
+  drop-shadow-[0_0_160px_rgba(34,211,238,1)]
+  drop-shadow-[0_0_240px_rgba(34,211,238,0.8)]
+    ">
+      Because Forgetting Is Expensive
+    </span>
+  </h1>
+</div>
+<div class="flex justify-center items-center mt-[40px] relative">
+      <!-- <span class="absolute -top-6 left-3 text-cyan-400 text-xs tracking-widest">
+    ACCESS_CODE
+  </span> -->
+    <input type="text" id="task-listener" name="fname"  placeholder="Enter your task..."  class="w-[600px] h-15 px-4 text-lg bg-transparent text-cyan-400 border-2 border-cyan-400 outline-none  transition-all shadow-[0_0_15px_rgba(34,211,238,0.5)] focus:shadow-[0_0_25px_rgba(34,211,238,0.8)] placeholder:text-cyan-700 bg-transparent">
+    <button onclick="callbavuma()" class="bg-cyan-400 px-4 py-[18px]
+    shadow-[0_0_15px_rgba(34,211,238,0.6)]
+         hover:shadow-[0_0_30px_rgba(34,211,238,0.9)]
+         transition-all duration-300
+         hover:scale-105 active:scale-95
+         hover:cursor-pointer
+         text-[16px] text-white drop-shadow-[0_0_6px_rgba(34,211,238,0.9)] font-bold
+    ">Add Task</button>
+   
+
+     <!-- <span class="absolute  -top-[2px] -left-[-660px] w-4 h-4
+               border-t-2 border-l-2 border-cyan-400"></span>
+
+                 <span class="absolute -bottom-[2px] -right-[-660px] w-4 h-4
+               border-b-2 border-r-2 border-cyan-400"></span> -->
+
+  <!-- Bottom-right corner -->
+   <!-- <span class="absolute -top-[2px] -left-[2px] w-4 h-4
+               border-t-2 border-l-2 border-cyan-400"></span> -->
+
+</div>
+
+
+<div class="flex justify-center items-center ">
+    <ol id="task-maker" class="text-3xl text-white border-2 border-cyan-400 list-decimal">
+
+    </ol>
+</div>
+
+
+<script src="tendabavuma.js"></script>
+
+
+
+
+    
+</body>
+</html>
