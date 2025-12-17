@@ -8,6 +8,12 @@
      <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+>
+<link rel='stylesheet' href='https://cdn-uicons.flaticon.com/3.0.0/uicons-solid-chubby/css/uicons-solid-chubby.css'>
 </head>
 <body class="bg-maker orbitron-global">
 <!-- <div class="relative flex justify-center">
@@ -31,6 +37,7 @@
 </h1>
 
 </div> -->
+<audio id="bg-audio" src="next_ncts.mp3" autoplay loop></audio>
  
 
 <div class="relative flex justify-center mt-32">
@@ -54,39 +61,42 @@
     </span>
   </h1>
 </div>
-<div class="flex justify-center items-center mt-[40px] relative">
-      <!-- <span class="absolute -top-6 left-3 text-cyan-400 text-xs tracking-widest">
-    ACCESS_CODE
-  </span> -->
-    <input type="text" id="task-listener" name="fname"  placeholder="Enter your task..."  class="w-[600px] h-15 px-4 text-lg bg-transparent text-cyan-400 border-2 border-cyan-400 outline-none  transition-all shadow-[0_0_15px_rgba(34,211,238,0.5)] focus:shadow-[0_0_25px_rgba(34,211,238,0.8)] placeholder:text-cyan-700 bg-transparent">
-    <button onclick="callbavuma()" class="bg-cyan-400 px-4 py-[18px]
-    shadow-[0_0_15px_rgba(34,211,238,0.6)]
-         hover:shadow-[0_0_30px_rgba(34,211,238,0.9)]
-         transition-all duration-300
-         hover:scale-105 active:scale-95
-         hover:cursor-pointer
-         text-[16px] text-white drop-shadow-[0_0_6px_rgba(34,211,238,0.9)] font-bold
-    ">Add Task</button>
+
+
    
 
-     <!-- <span class="absolute  -top-[2px] -left-[-660px] w-4 h-4
-               border-t-2 border-l-2 border-cyan-400"></span>
 
-                 <span class="absolute -bottom-[2px] -right-[-660px] w-4 h-4
-               border-b-2 border-r-2 border-cyan-400"></span> -->
+</div> 
 
-  <!-- Bottom-right corner -->
-   <!-- <span class="absolute -top-[2px] -left-[2px] w-4 h-4
-               border-t-2 border-l-2 border-cyan-400"></span> -->
-
+<div class="flex justify-center items-center mt-[40px] relative">
+    <input type="text" id="task-listener" name="fname" placeholder="Enter your task..." class="w-[600px] h-15 px-4 text-lg bg-transparent text-cyan-400 border-2 border-cyan-400 outline-none transition-all shadow-[0_0_15px_rgba(34,211,238,0.5)] focus:shadow-[0_0_25px_rgba(34,211,238,0.8)] placeholder:text-cyan-700 bg-transparent">
+    <button onclick="callbavuma()" class="bg-cyan-400 px-4 py-[18px] shadow-[0_0_15px_rgba(34,211,238,0.6)] hover:shadow-[0_0_30px_rgba(34,211,238,0.9)] transition-all duration-300 hover:scale-105 active:scale-95 hover:cursor-pointer text-[16px] text-white drop-shadow-[0_0_6px_rgba(34,211,238,0.9)] font-bold">
+        Add Task
+    </button>
 </div>
 
 
-<div class="flex justify-center items-center ">
-    <ol id="task-maker" class="text-3xl text-white border-2 border-cyan-400 list-decimal">
-
-    </ol>
+<div class="flex justify-center">
+    <div class="w-[600px] mt-4">
+        <div id="create-ol" class="text-3xl font-extrabold text-white tracking-widest  [text-shadow:0_0_2px_#ffffff,0_0_6px_#22d3ee,0_0_14px_#22d3ee,0_0_30px_#22d3ee,0_0_55px_#0ff,0_0_80px_rgba(0,255,255,0.9)] ">
+         
+           
+        </div>
+    </div>
 </div>
+<!-- <div class="flex justify-center items-center">
+ <i class="fi fi-sc-cross text-white"></i>
+
+</div> -->
+
+
+
+
+
+
+
+
+
 
 
 <script src="tendabavuma.js"></script>

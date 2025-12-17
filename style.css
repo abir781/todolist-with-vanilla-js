@@ -11,3 +11,23 @@
   font-weight: 600;
   font-style: normal;
 }
+
+.glow-icon {
+  text-shadow:
+    0 0 5px #ff5a3c,
+    0 0 10px #ff5a3c,
+    0 0 20px #ff5a3c,
+    0 0 40px #ff5a3c,
+    0 0 80px #ff5a3c;
+}
+
+i svg {
+  filter: drop-shadow(0 0 6px rgba(248,113,113,0.7))
+          drop-shadow(0 0 12px rgba(248,113,113,0.5));
+  transition: all 0.3s;
+}
+i svg:hover {
+  transform: scale(1.2);
+  filter: drop-shadow(0 0 12px rgba(248,113,113,1))
+          drop-shadow(0 0 24px rgba(248,113,113,0.8));
+}
