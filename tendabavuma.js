@@ -1,17 +1,66 @@
+let draggedItem = null;
+
+function enableDragAndDrop(container) {
+    // dragstart, dragend, dragover logic এখানে
+
+    container.addEventListener("dragstart",(e)=>{
+      if(e.target.tagName==="LI"){
+        draggedItem=e.target;
+        e.target.style.opacity = "1";
+      }
+    })
+
+    container.addEventListener("dragend", (e) => {
+  if (e.target.tagName === "LI") {
+    e.target.classList.remove("dragging");
+    draggedItem = null;
+  }
+});
+
+container.addEventListener("dragover", (e) => {
+  e.preventDefault();
+
+  const target = e.target.closest("li");
+  if (!target || target === draggedItem) return;
+
+  const rect = target.getBoundingClientRect();
+  const offset = e.clientY - rect.top;
+
+  if (offset > rect.height / 2) {
+    target.after(draggedItem);
+  } else {
+    target.before(draggedItem);
+  }
+});
+}
+
+
+
 const callbavuma = () =>{
     console.log("tendas is the best test captain of africa who came from langa");
 
     const sky = document.getElementById("task-listener");
+  //    sky.addEventListener("keydown", function (e) {
+  //   if (e.key === "Enter") {
+  //     e.preventDefault();
+  //     console.log("the lord");        // ⛔ stop new line
+  //     sky.contentEditable = "false";
+  //     sky.blur();             // optional
+  //   }
+  // });
     const water = sky.value.trim();
 
     if(water===""){
         return;
     }
+
+    
    
 
     const bin = document.getElementById("create-ol");
     let orderlistcreator = bin.querySelector("ol");
     const listcreator = document.createElement("li");
+    listcreator.setAttribute("draggable", "true");
 
     listcreator.classList.add("mt-3")
 
@@ -19,83 +68,186 @@ const callbavuma = () =>{
     if (!orderlistcreator) {
         orderlistcreator = document.createElement("ol");
 
-        orderlistcreator.classList.add("list-decimal")
+        orderlistcreator.classList.add("list-decimal");
+
+         
      
         bin.appendChild(orderlistcreator);
+
+        enableDragAndDrop(orderlistcreator);
+       
     }
+
+    const now = Date.now();
+listcreator.setAttribute("data-created", now);
+
+const timeSpan = document.createElement("span");
+timeSpan.classList.add("text-sm", "text-cyan-200", "ml-2");
+listcreator.appendChild(timeSpan);
+
+function updateTimeAgo() {
+  const tasks = document.querySelectorAll("#create-ol li");
+  const now = Date.now();
+
+  tasks.forEach(li => {
+    const created = parseInt(li.getAttribute("data-created"));
+    const diff = now - created; // milliseconds
+
+    let timeText = "";
+    const seconds = Math.floor(diff / 1000);
+    const minutes = Math.floor(seconds / 60);
+    const hours = Math.floor(minutes / 60);
+    const days = Math.floor(hours / 24);
+
+    if (seconds < 60) timeText = `Created ${seconds} seconds ago`;
+    else if (minutes < 60) timeText = `Created ${minutes} minutes ago`;
+    else if (hours < 24) timeText = `Created ${hours} hours ago`;
+    else timeText = `Created ${days} days ago`;
+
+    li.querySelector("span.time")?.remove(); // পুরনো value remove
+    const span = document.createElement("span");
+    span.className = "time text-sm text-cyan-200 ml-2";
+    span.textContent = timeText;
+    li.appendChild(span);
+  });
+}
+
+// Update every 30 seconds
+setInterval(updateTimeAgo, 60000);
    
     
     bin.appendChild(orderlistcreator);
      const textSpan = document.createElement("span");
     textSpan.textContent=water;
-    textSpan.classList.add("mr-16");
+    textSpan.classList.add("mr-16","task-text");
     listcreator.appendChild(textSpan);
 
-      const iconEl = document.createElement("i");
+   
+    const iconEdit = document.createElement("i");
+     const iconbox = document.createElement("i");
+    const iconEl = document.createElement("p");
+
+   
+    
+
+    iconEdit.className="fas fa-edit hover:scale-130 text-[26px] text-white [text-shadow:0_0_2px_#ffffff,0_0_6px_#22d3ee,0_0_14px_#22d3ee,0_0_30px_#22d3ee,0_0_55px_#0ff,0_0_80px_rgba(0,255,255,0.9)] cursor-pointer";
     // iconEl.className = "inline-block w-9 h-5 cursor-pointer text-red-500  transition-transform hover:scale-110  ";
 
-  iconEl.className = "inline-block text-red-500 text-3xl cursor-pointer " +
-  "filter " +
-  "drop-shadow-[0_0_12px_rgba(239,68,68,1)] " +    // stronger core glow
-  "drop-shadow-[0_0_24px_rgba(239,68,68,0.9)] " +  // brighter mid glow
-  "drop-shadow-[0_0_36px_rgba(239,68,68,0.7)] " +  // extended outer halo
-  "drop-shadow-[0_0_48px_rgba(239,68,68,0.5)] " +  // extra far glow layer
-  "hover:drop-shadow-[0_0_16px_rgba(239,68,68,1)] " +  // even stronger hover core
-  "hover:drop-shadow-[0_0_32px_rgba(239,68,68,1)] " +  // intense hover mid
-  "hover:drop-shadow-[0_0_48px_rgba(239,68,68,0.8)] " + // bright hover outer
-  "hover:drop-shadow-[0_0_64px_rgba(239,68,68,0.6)] " + // massive hover halo
-  "transition-all duration-300 hover:scale-110";
+    iconbox.className="fa-regular fa-square hover:scale-130 text-[26px] text-white [text-shadow:0_0_2px_#ffffff,0_0_6px_#22d3ee,0_0_14px_#22d3ee,0_0_30px_#22d3ee,0_0_55px_#0ff,0_0_80px_rgba(0,255,255,0.9)] cursor-pointer";
+
+  iconEl.className = "inline-block text-red-500 text-3xl cursor-pointer text-[26px] font-extrabold text-white tracking-widest hover:scale-130  [text-shadow:0_0_2px_#ffffff,0_0_6px_#22d3ee,0_0_14px_#22d3ee,0_0_30px_#22d3ee,0_0_55px_#0ff,0_0_80px_rgba(0,255,255,0.9)] mr-4" ;
+  
     
     // Example: Trash/Delete icon SVG
-   iconEl.innerHTML = `
-  <svg xmlns="http://www.w3.org/2000/svg"
-       viewBox="0 0 24 24"
-       fill="currentColor"
-       class="w-6 h-6 filter drop-shadow-[0_0_6px_rgba(248,113,113,0.7)] transition-transform hover:scale-110 hover:drop-shadow-[0_0_12px_rgba(248,113,113,1)]">
-    <path d="M22.706,1.731c-.424-.711-1.345-.941-2.056-.521-.197,.118-4.323,2.597-8.65,6.738C7.673,3.807,3.547,1.328,3.35,1.211c-.71-.422-1.631-.191-2.056,.521-.424,.712-.191,1.632,.521,2.057,.045,.027,3.993,2.398,8.082,6.302-4.691,5.092-7.559,10.477-7.681,10.709-.387,.732-.107,1.64,.625,2.026,.224,.118,.463,.174,.699,.174,.539,0,1.059-.29,1.328-.8,.028-.053,2.761-5.185,7.132-9.964,4.359,4.767,7.104,9.912,7.132,9.965,.269,.509,.79,.799,1.328,.799,.236,0,.476-.056,.699-.174,.732-.388,1.013-1.294,.625-2.026-.122-.232-2.99-5.617-7.681-10.709,4.08-3.893,8.038-6.276,8.083-6.303,.711-.425,.943-1.345,.52-2.057Z"/>
-  </svg>
-`;
+   iconEl.innerHTML = "X";
+
+  
+ 
 
     // Click on icon removes the task
     iconEl.onclick = () => listcreator.remove();
 
+    iconEdit.onclick = () => editTask(listcreator);
+
+    iconbox.onclick = () => {
+  iconbox.classList.toggle("fa-regular");
+  iconbox.classList.toggle("fa-solid");
+  iconbox.classList.toggle("fa-square");
+  iconbox.classList.toggle("fa-square-check");
+  listcreator.classList.toggle("completed");
+
+  updateTimeAgo();
+};
+
+
+
+
+
+    
+
+     function editTask(listcreator) {
+  const textEl = listcreator.querySelector(".task-text"); // example
+  textEl.contentEditable = "true";
+  textEl.focus();
+   textEl.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+      e.preventDefault();        // ⛔ stop new line
+      textEl.contentEditable = "false";
+      textEl.blur();             // optional
+    }
+  });
+}
+
+
+
+
+    listcreator.appendChild(iconEdit);
     listcreator.appendChild(iconEl);
+    listcreator.appendChild(iconbox);
+
+    
     orderlistcreator.appendChild(listcreator);
+
+
 
     sky.value = "";
    
     
 
    
-    // const imaginary_img = document.createElement("img");
-    // imaginary_img.src = "./zzz.png"; 
-    // imaginary_img.alt = "icon";
-    // imaginary_img.className = "w-8 h-8 inline-block";
-    // listcreator.appendChild(imaginary_img);
-    //  orderlistcreator.appendChild(listcreator);
-    //  imaginary_img.onclick = () => listcreator.remove();
-    // sky.value="";
+    
 
    
     
 }
 
-const audio = document.getElementById("bg-audio");
-audio.volume = 0.7; // Volume set koro (0.0 to 1.0)
 
-// First interaction e audio play hobe
-function startAudio() {
-  audio.play().catch(err => console.log('Audio play failed:', err));
-  document.removeEventListener('click', startAudio);
-  document.removeEventListener('keydown', startAudio);
+const startBtn = document.getElementById('start-btn');
+const inputField = document.getElementById('task-listener');
+
+const SpeechRecognition =
+  window.SpeechRecognition || window.webkitSpeechRecognition;
+
+let recognition; // 🔴 global reference
+
+if (!SpeechRecognition) {
+  alert("Speech Recognition not supported. Use Chrome or Edge.");
+} else {
+  recognition = new SpeechRecognition();
+
+  recognition.lang = 'en-US';
+  recognition.interimResults = true;
+  recognition.continuous = false;
+
+  recognition.onresult = (event) => {
+    let transcript = "";
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      transcript += event.results[i][0].transcript;
+    }
+    inputField.value = transcript;
+  };
+
+  recognition.onerror = (e) => {
+    console.error("Speech error:", e.error);
+  };
+
+ recognition.onend = () => {
+  if (inputField.value.trim() !== "" && inputField.value !== "Listening...") {
+    callbavuma();
+  }
+};
+
+  startBtn.addEventListener("click", () => {
+    // 🔥 IMPORTANT RESET
+    try {
+      recognition.stop();
+    } catch (e) {}
+
+    inputField.value = "Listening...";
+    recognition.start();
+  });
 }
 
-document.addEventListener('click', startAudio);
-document.addEventListener('keydown', startAudio);
 
-// Jodi audio pause hoy, abar play koro
-audio.addEventListener('pause', () => {
-  audio.play().catch(() => {});
-});
 
 
